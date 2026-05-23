@@ -1,6 +1,16 @@
-import React from "react";
+import React, { useContext } from "react";
+import { AuthContext } from "../../context/AuthProvider";
 
 const AllTask = () => {
+
+  const userData = useContext(AuthContext);
+
+  if (!userData) {
+    return <h1>Loading...</h1>;
+  }
+
+  const { employees } = userData;
+
   return (
     <div className="mt-8 rounded-2xl bg-white p-6 shadow-xl">
 
@@ -25,90 +35,58 @@ const AllTask = () => {
       {/* Task List */}
       <div className="space-y-4">
 
-        {/* Row 1 */}
-        <div className="flex flex-col rounded-xl border border-gray-200 bg-gray-50 p-5 shadow-sm transition hover:shadow-md md:flex-row md:items-center">
+        {employees.map((emp, index) => (
 
-          <h2 className="w-1/3 text-lg font-semibold text-gray-800">
-            Ankush
-          </h2>
+          emp.tasks.map((task, i) => {
 
-          <h3 className="w-1/3 text-gray-600">
-            Make a UI Design
-          </h3>
+            let status = "";
+            let color = "";
 
-          <h5 className="mt-2 w-fit rounded-full bg-yellow-500 px-3 py-1 text-sm font-semibold text-white md:mt-0">
-            Pending
-          </h5>
+            if (task.newTask) {
+              status = "New";
+              color = "bg-yellow-500";
+            }
 
-        </div>
+            if (task.active) {
+              status = "Active";
+              color = "bg-blue-500";
+            }
 
-        {/* Row 2 */}
-        <div className="flex flex-col rounded-xl border border-gray-200 bg-gray-50 p-5 shadow-sm transition hover:shadow-md md:flex-row md:items-center">
+            if (task.completed) {
+              status = "Completed";
+              color = "bg-green-500";
+            }
 
-          <h2 className="w-1/3 text-lg font-semibold text-gray-800">
-            Rahul
-          </h2>
+            if (task.failed) {
+              status = "Failed";
+              color = "bg-red-500";
+            }
 
-          <h3 className="w-1/3 text-gray-600">
-            Fix Login Bug
-          </h3>
+            return (
+              <div
+                key={`${index}-${i}`}
+                className="flex flex-col rounded-xl border border-gray-200 bg-gray-50 p-5 shadow-sm transition hover:shadow-md md:flex-row md:items-center"
+              >
 
-          <h5 className="mt-2 w-fit rounded-full bg-green-500 px-3 py-1 text-sm font-semibold text-white md:mt-0">
-            Completed
-          </h5>
+                <h2 className="w-1/3 text-lg font-semibold text-gray-800">
+                  {emp.firstname}
+                </h2>
 
-        </div>
+                <h3 className="w-1/3 text-gray-600">
+                  {task.taskTitle}
+                </h3>
 
-        {/* Row 3 */}
-        <div className="flex flex-col rounded-xl border border-gray-200 bg-gray-50 p-5 shadow-sm transition hover:shadow-md md:flex-row md:items-center">
+                <h5
+                  className={`mt-2 w-fit rounded-full px-3 py-1 text-sm font-semibold text-white md:mt-0 ${color}`}
+                >
+                  {status}
+                </h5>
 
-          <h2 className="w-1/3 text-lg font-semibold text-gray-800">
-            Priya
-          </h2>
+              </div>
+            );
+          })
 
-          <h3 className="w-1/3 text-gray-600">
-            Create Dashboard
-          </h3>
-
-          <h5 className="mt-2 w-fit rounded-full bg-blue-500 px-3 py-1 text-sm font-semibold text-white md:mt-0">
-            In Progress
-          </h5>
-
-        </div>
-
-        {/* Row 4 */}
-        <div className="flex flex-col rounded-xl border border-gray-200 bg-gray-50 p-5 shadow-sm transition hover:shadow-md md:flex-row md:items-center">
-
-          <h2 className="w-1/3 text-lg font-semibold text-gray-800">
-            Aman
-          </h2>
-
-          <h3 className="w-1/3 text-gray-600">
-            API Integration
-          </h3>
-
-          <h5 className="mt-2 w-fit rounded-full bg-red-500 px-3 py-1 text-sm font-semibold text-white md:mt-0">
-            Failed
-          </h5>
-
-        </div>
-
-        {/* Row 5 */}
-        <div className="flex flex-col rounded-xl border border-gray-200 bg-gray-50 p-5 shadow-sm transition hover:shadow-md md:flex-row md:items-center">
-
-          <h2 className="w-1/3 text-lg font-semibold text-gray-800">
-            Sneha
-          </h2>
-
-          <h3 className="w-1/3 text-gray-600">
-            Testing Project
-          </h3>
-
-          <h5 className="mt-2 w-fit rounded-full bg-purple-500 px-3 py-1 text-sm font-semibold text-white md:mt-0">
-            Review
-          </h5>
-
-        </div>
+        ))}
 
       </div>
     </div>
@@ -116,4 +94,3 @@ const AllTask = () => {
 };
 
 export default AllTask;
-

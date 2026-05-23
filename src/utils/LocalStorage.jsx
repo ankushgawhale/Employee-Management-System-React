@@ -1,11 +1,20 @@
 const employees = [
   {
     id: 1,
+    firstname: "Rahul",
     email: "rahul@gmail.com",
     password: "123",
+
+    taskNumbers: {
+      active: 1,
+      newTask: 1,
+      completed: 1,
+      failed: 0,
+    },
+
     tasks: [
       {
-        active: true,
+        active: false,
         newTask: true,
         completed: false,
         failed: false,
@@ -40,11 +49,20 @@ const employees = [
 
   {
     id: 2,
+    firstname: "Ankit",
     email: "ankit@gmail.com",
     password: "123",
+
+    taskNumbers: {
+      active: 1,
+      newTask: 1,
+      completed: 1,
+      failed: 1,
+    },
+
     tasks: [
       {
-        active: true,
+        active: false,
         newTask: true,
         completed: false,
         failed: false,
@@ -88,11 +106,20 @@ const employees = [
 
   {
     id: 3,
+    firstname: "Priya",
     email: "priya@gmail.com",
     password: "123",
+
+    taskNumbers: {
+      active: 1,
+      newTask: 2,
+      completed: 1,
+      failed: 1,
+    },
+
     tasks: [
       {
-        active: true,
+        active: false,
         newTask: true,
         completed: false,
         failed: false,
@@ -132,7 +159,7 @@ const employees = [
         category: "Payment",
       },
       {
-        active: true,
+        active: false,
         newTask: true,
         completed: false,
         failed: false,
@@ -146,11 +173,20 @@ const employees = [
 
   {
     id: 4,
+    firstname: "Sneha",
     email: "sneha@gmail.com",
     password: "123",
+
+    taskNumbers: {
+      active: 1,
+      newTask: 1,
+      completed: 1,
+      failed: 0,
+    },
+
     tasks: [
       {
-        active: true,
+        active: false,
         newTask: true,
         completed: false,
         failed: false,
@@ -184,11 +220,20 @@ const employees = [
 
   {
     id: 5,
+    firstname: "Rohit",
     email: "rohit@gmail.com",
     password: "123",
+
+    taskNumbers: {
+      active: 1,
+      newTask: 1,
+      completed: 1,
+      failed: 1,
+    },
+
     tasks: [
       {
-        active: true,
+        active: false,
         newTask: true,
         completed: false,
         failed: false,
@@ -234,22 +279,25 @@ const employees = [
 const admin = [
   {
     id: 101,
-    email: "admin@gmail.com",
+    email: "admin@me.com",
     password: "123",
   },
 ];
 
 
 
-export const setLocalStorage = () =>{
-    localStorage.setItem('employees',JSON.stringify(employees))
-    localStorage.setItem('admin',JSON.stringify(admin))
+export const setLocalStorage = () => {
+    if (!localStorage.getItem('employees')) {
+        localStorage.setItem('employees', JSON.stringify(employees))
+    }
+    if (!localStorage.getItem('admin')) {
+        localStorage.setItem('admin', JSON.stringify(admin))
+    }
 }
 
-export const getLocalStorage = () =>{
-    const employeeData = localStorage.getItem('employees')
-    const adminData = localStorage.getItem('admin')
+export const getLocalStorage = () => {
+    const employees = JSON.parse(localStorage.getItem('employees'))
+    const admin = JSON.parse(localStorage.getItem('admin'))
     
-    console.log("Employees Data: ", JSON.parse(employeeData))
-    console.log("Admin Data: ", JSON.parse(adminData))
+    return { employees, admin }
 }
